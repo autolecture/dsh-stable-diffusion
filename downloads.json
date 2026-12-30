@@ -1,0 +1,95 @@
+{
+  "engine": {
+    "version": "master-1352-400a530",
+    "license": "MIT",
+    "source": "https://github.com/leejet/stable-diffusion.cpp",
+    "cuda": [
+      {
+        "file": "sd-master-400a530-bin-win-cuda12-x64.zip",
+        "bytes": 469140199,
+        "sha256": "5418d1f04722f90dcbe6355371769899b677ada42e02af088ad62c6f86093b54",
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-win-cuda12-x64.zip"
+      },
+      {
+        "file": "cudart-sd-bin-win-cu12-x64.zip",
+        "bytes": 563452046,
+        "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d",
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/cudart-sd-bin-win-cu12-x64.zip"
+      }
+    ],
+    "vulkan": [
+      {
+        "file": "sd-master-400a530-bin-win-vulkan-x64.zip",
+        "bytes": 23999917,
+        "sha256": "8deed846e8ca3d3aff009f64bbde37b23719b9484e8fd091382640bfecce694a",
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-win-vulkan-x64.zip"
+      }
+    ],
+    "metal": [
+      {
+        "file": "sd-master-400a530-bin-Darwin-macOS-26.7.3-arm64.zip",
+        "bytes": 49982121,
+        "sha256": "102e391f5a3cebfba1c31aa78d00bf3f26a6f5fcb013e5100797234af396a904",
+        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-Darwin-macOS-26.7.3-arm64.zip"
+      }
+    ]
+  },
+  "image": [
+    {
+      "file": "flux-2-klein-4b-Q8_0.gguf",
+      "flag": "--diffusion-model",
+      "name": "FLUX.2 klein 4B",
+      "license": "Apache-2.0",
+      "bytes": 4300629440,
+      "sha256": "0bba6951258ec8f92d51114a8fa13e66828297bfff58a738f52729b3ef66fa28",
+      "url": "https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF/resolve/3b1f5a9dc3abb32238b053aeb3d823c30afdacbd/flux-2-klein-4b-Q8_0.gguf"
+    },
+    {
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "flag": "--llm",
+      "name": "Qwen3 4B",
+      "license": "Apache-2.0",
+      "bytes": 2497281312,
+      "sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+      "url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf"
+    },
+    {
+      "file": "full_encoder_small_decoder.safetensors",
+      "flag": "--vae",
+      "name": "FLUX.2 small decoder",
+      "license": "Apache-2.0",
+      "bytes": 249519092,
+      "sha256": "ea4273f02d1fafbf8e1d1c2cf6018ed8748652eb0bf34f2dd91171f16f15ab62",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder/resolve/a3efc24f613ef42d9428af62fdbd6f5fd8856c4a/full_encoder_small_decoder.safetensors"
+    }
+  ],
+  "video": [
+    {
+      "file": "FastWan2.2-TI2V-5B-q6_k.gguf",
+      "flag": "--diffusion-model",
+      "name": "FastWan2.2 TI2V 5B",
+      "license": "Apache-2.0",
+      "bytes": 4210247200,
+      "sha256": "416a87e30f2328dbefd7666ac90b395ead74f443748ff31c83483ac4ac6121cc",
+      "url": "https://huggingface.co/Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF/resolve/3e8fe5537b1200654868aa24ea8d0f4012fb3a1e/FastWan2.2-TI2V-5B-q6_k.gguf"
+    },
+    {
+      "file": "umt5-xxl-encoder-Q4_K_M.gguf",
+      "flag": "--t5xxl",
+      "name": "UMT5 XXL encoder",
+      "license": "Apache-2.0",
+      "bytes": 3655145312,
+      "sha256": "17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40",
+      "url": "https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7/umt5-xxl-encoder-Q4_K_M.gguf"
+    },
+    {
+      "file": "taew2_2.safetensors",
+      "flag": "--tae",
+      "name": "TAEHV for Wan 2.2",
+      "license": "MIT",
+      "bytes": 22848048,
+      "sha256": "b84609b2a133d48434bd9636bfcb44bf05168dc436e2d3cecf26256faa1f5325",
+      "url": "https://raw.githubusercontent.com/madebyollin/taehv/fa579a9a726b0a55951998d73e309bfdf0abd342/safetensors/taew2_2.safetensors"
+    }
+  ]
+}

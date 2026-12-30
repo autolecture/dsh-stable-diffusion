@@ -1,0 +1,48 @@
+{
+  "name": "@autolecture/dsh-stable-diffusion",
+  "version": "0.1.0",
+  "description": "Pictures and short videos made on your own computer from DSH: text to picture, editing with reference pictures, picture to video. Runs stable-diffusion.cpp with openly licensed models; no account, no Python.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AutoLecture",
+  "repository": { "type": "git", "url": "git+https://github.com/scao7/autolecture-dsh-plugins.git", "directory": "packages/dsh-stable-diffusion" },
+  "keywords": ["dsh", "dsh-plugin", "stable-diffusion", "stable-diffusion.cpp", "flux", "wan"],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["index.js", "engine.js", "install.js", "downloads.json", "files.js", "client.js", "cordis.patch.yml", "locale/*.json"],
+  "os": ["win32", "darwin"],
+  "engines": { "node": ">=24", "dsh": ">=0.4.0-rc.1 <0.5.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-tool"
+      ]
+    }
+  },
+  "dependencies": { "@deepseek-ai/schemastery": "~3.21.0" },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-error": ">=0.4.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-home-paths": ">=0.4.0-rc.1 <0.5.0",
+    "@deepseek-ai/dsh-tools": ">=0.4.0-rc.1 <0.5.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-error": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1"
+  }
+}
