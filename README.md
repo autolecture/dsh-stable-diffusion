@@ -10,6 +10,8 @@ Lets the DSH assistant make pictures, change pictures and turn a picture into a 
 
 </div>
 
+**You do not have to install Stable Diffusion first.** The assistant does it the first time you ask for a picture: it tells you the size, you allow it, and it downloads the program and the model by itself.
+
 It uses [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp). No Python, no account, no cost per picture; after the download, making them needs no internet (the assistant itself still does).
 
 ![The assistant made a picture in a DSH conversation](docs/screenshot.jpg)

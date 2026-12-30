@@ -10,6 +10,8 @@
 
 </div>
 
+**不用先装 Stable Diffusion。** 第一次要图时，助手替你装：它先告诉你多大，你点允许，程序和模型它自己下好。
+
 用的是 [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)。不需要 Python，不用注册，出图不花钱；下载完以后，出图本身不用联网（助手还是要的）。
 
 ![助手在 DSH 对话里做出一张图](docs/screenshot.zh.jpg)

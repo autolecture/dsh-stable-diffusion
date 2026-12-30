@@ -20,6 +20,7 @@ async function fakeDownloads(t, { cut = false, spoil = '' } = {}) {
   const server = createServer((req, res) => {
     const name = req.url.slice(1), from = Number(/bytes=(\d+)-/.exec(req.headers.range)?.[1] ?? 0), data = files[name]
     asked.push(`${name}@${from}`)
+    if (!data) { res.writeHead(404); return res.end() }
     res.writeHead(from ? 206 : 200, { 'content-length': data.length - from })
     if (cut && !from) { res.write(data.subarray(0, 10)); setTimeout(() => res.destroy(), 20); return } // the line drops
     res.end(data.subarray(from))
@@ -119,6 +120,13 @@ test('downloads from another place when the configuration says so', supported, a
   await run('sd_setup', { for: 'image', agreed: true })
   assert.equal((await jobs[0].hooks.done).status, 'completed'); assert.equal(asked.length, 3 + pinned.engine[BUILD].length)
   assert.throws(() => plugin.Config({ mirrors: { 'https://a/': 'hf-mirror.com' } }), /mirrors|expected/i)
+})
+
+test('a file that is gone is taken from its backup address', supported, async (t) => {
+  const { asked } = await fakeDownloads(t), { run, jobs } = await start(t), part = pinned.image[0]
+  part.backup = part.url; part.url = part.url.replace(part.file, 'gone')
+  await run('sd_setup', { for: 'image', agreed: true })
+  assert.equal((await jobs[0].hooks.done).status, 'completed'); assert.ok(asked.includes('gone@0') && asked.includes(`${part.file}@0`))
 })
 
 test('a file with the wrong sha256 is thrown away', supported, async (t) => {

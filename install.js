@@ -34,6 +34,7 @@ export async function missing(folder, use, build, list = downloads) {
   return [...engine, ...models.flat()]
 }
 
+/** `part.backup` is the same file at another address, for the day the first one is gone. They take turns, and the second goes on where the first stopped. */
 async function get(part, signal, got) {
   await mkdir(join(part.to, '..'), { recursive: true })
   if (await size(part.to) === part.bytes) return
@@ -41,9 +42,10 @@ async function get(part, signal, got) {
   for (let failed = 0, have; (have = await size(tmp)) < part.bytes;) {
     got(have)
     let now = have
+    const url = failed % 2 && part.backup ? part.backup : part.url
     try {
-      const res = await fetch(part.url, { headers: have ? { range: `bytes=${have}-` } : {}, signal })
-      if (!res.ok) throw new Error(`${new URL(part.url).host} answered ${res.status}`)
+      const res = await fetch(url, { headers: have ? { range: `bytes=${have}-` } : {}, signal })
+      if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`)
       if (res.status !== 206) now = 0 // it sends the whole file again
       await pipeline(Readable.fromWeb(res.body), new Transform({ transform(chunk, _e, done) { got(now += chunk.length); done(null, chunk) } }), createWriteStream(tmp, { flags: res.status === 206 ? 'a' : 'w' }), { signal })
     } catch (error) {

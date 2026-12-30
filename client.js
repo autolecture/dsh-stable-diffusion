@@ -67,17 +67,17 @@ window.__ModuleLoader__.load({ id: '@autolecture/dsh-stable-diffusion', factory(
     ctx.slots.inject('conversation.chat.turnTail', () => ctx.slots.register({ name: 'conversation.chat.turnTail', id: NS, locale: NS, inject: () => ({ readBytes }) }, Tail))
   }
 
-  /** The settings on the plugin's page: one text field, made of DSH's own form parts. `Below` gets the form's state. */
-  function settings(ctx, field, Below = () => null) {
-    const form = new SettingsFormModel(ctx.configForms.get(NS), [settingsTextField(field)]), act = form.actions()
-    const state = form.bind(() => ({ ...form.shell(), field: form.field(field) }))
+  /** The settings on the plugin's page: text fields, made of DSH's own form parts. `Below` gets the form's state. */
+  function settings(ctx, names, Below = () => null) {
+    const form = new SettingsFormModel(ctx.configForms.get(NS), names.map(name => settingsTextField(name))), act = form.actions()
+    const state = form.bind(() => ({ ...form.shell(), fields: names.map(name => form.field(name)) }))
     ctx.effect(() => () => form.dispose(), `${NS}: settings form`)
     function Page({ t, useForm }) {
       const now = useForm(s => s)
       const labels = Object.fromEntries(['unavailable', 'readOnly', 'saveFailed', 'save', 'saving'].map(k => [k, t(k)]))
       return h('div', null,
         h(SettingsForm, { flushStart: true, labels, state: now, onSave: act.save, onDiscard: act.discard },
-          h(SettingsValueField, { id: `${NS}-${field}`, label: t(field), hint: t(`${field}Hint`), overriddenLabel: t('overridden'), resetLabel: t('reset'), invalidLabel: '', disabled: !now.writable, ...now.field, onEdit: v => act.edit(field, v), onReset: () => act.resetField(field) })),
+          names.map((name, i) => h(SettingsValueField, { key: name, id: `${NS}-${name}`, label: t(name), hint: t(`${name}Hint`), overriddenLabel: t('overridden'), resetLabel: t('reset'), invalidLabel: '', disabled: !now.writable, ...now.fields[i], onEdit: v => act.edit(name, v), onReset: () => act.resetField(name) }))),
         h(Below, { t, state: now }))
     }
     ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({ name: 'plugins.bundle.config', key: PKG, locale: NS, inject: () => ({ hooks: { form: state } }) }, Page))
@@ -93,7 +93,7 @@ window.__ModuleLoader__.load({ id: '@autolecture/dsh-stable-diffusion', factory(
         ctx.slots.inject('tool.call.toolview', () => ctx.slots.register({ name: 'tool.call.toolview', key, locale: NS, inject: () => ({ readBytes }) }, card(title)))
       }
       results(ctx, readBytes)
-      settings(ctx, 'folder')
+      settings(ctx, ['folder'])
     },
   }
 } })
