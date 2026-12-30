@@ -6,7 +6,7 @@
 
 ## 安装
 
-在 DSH 里打开「插件 > 添加插件」，粘贴这个地址，点「安装」：
+在 DSH 里打开「插件 > 添加插件」，粘贴这个地址，点「安装」，再点「立即启用」：
 
 ```
 github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion

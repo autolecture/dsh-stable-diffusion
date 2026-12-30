@@ -6,7 +6,7 @@ Lets the DSH assistant make pictures, change pictures and turn a picture into a 
 
 ## Install
 
-In DSH open **Plugins > Add plugin**, paste this address and press **Install**:
+In DSH open **Plugins > Add plugin**, paste this address and press **Install**, then **Enable now**:
 
 ```
 github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
