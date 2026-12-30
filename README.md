@@ -1,8 +1,16 @@
-# Stable Diffusion by AutoLecture
+<div align="center">
 
-English | [中文](README.zh.md)
+<img src="docs/banner.webp" alt="Pictures, made on your computer" width="100%">
 
-Lets the DSH assistant make pictures, change pictures and turn a picture into a short silent video, all on your own computer. It uses [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp). No Python, no account, no cost per picture; after the download, making them needs no internet (the assistant itself still does).
+# Stable Diffusion for DSH
+
+Lets the DSH assistant make pictures, change pictures and turn a picture into a short silent video, all on your own computer.
+
+**English** · [中文](README.zh.md) · [More plugins](https://github.com/autolecture/dsh-plugins)
+
+</div>
+
+It uses [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp). No Python, no account, no cost per picture; after the download, making them needs no internet (the assistant itself still does).
 
 ![The assistant made a picture in a DSH conversation](docs/screenshot.jpg)
 
@@ -16,11 +24,16 @@ In DSH open **Plugins > Add plugin**, paste this address and press **Install**, 
 github:autolecture/dsh-stable-diffusion#v0.1.0
 ```
 
-Or on the command line (not for the desktop app), then restart DSH:
+<details>
+<summary>On the command line (not for the desktop app)</summary>
+
+Then restart DSH:
 
 ```sh
 dsh plugin --profile web add "github:autolecture/dsh-stable-diffusion#v0.1.0"
 ```
+
+</details>
 
 Then ask, for example: “Make a picture of a bookshop on a rainy evening”, “Now the same shop on a snowy morning”, “Make it move for two seconds”.
 
@@ -65,4 +78,6 @@ On an RTX 2070 SUPER (8 GB) with 32 GB of memory: a 1024×640 picture in 11 seco
 | Mac with Apple silicon | **not tested** |
 | Intel Mac, Linux | not supported |
 
-Made by [AutoLecture](https://autolecture.ai), [MIT licence](LICENSE); what it uses is listed in [THIRD_PARTY.md](THIRD_PARTY.md). [Our other DSH plugins](https://github.com/autolecture/dsh-plugins). Not an official product of DeepSeek, Black Forest Labs or Stability AI.
+Made by [AutoLecture](https://autolecture.ai), [MIT licence](LICENSE); what it uses is listed in [THIRD_PARTY.md](THIRD_PARTY.md). Not an official product of DeepSeek, Black Forest Labs or Stability AI.
+
+The characters, the logo and the banners are © 2026 AutoLecture, all rights reserved, and not under the MIT licence; [what you may do with them](https://github.com/autolecture/dsh-hand-drawn-theme/blob/main/art/LICENSE.md).

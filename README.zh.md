@@ -1,8 +1,16 @@
-# Stable Diffusion（AutoLecture）
+<div align="center">
 
-[English](README.md) | 中文
+<img src="docs/banner.zh.webp" alt="就在你的电脑上出图" width="100%">
 
-让 DSH 助手在你自己的电脑上出图、改图、把一张图变成一小段无声视频。用的是 [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)。不需要 Python，不用注册，出图不花钱；下载完以后，出图本身不用联网（助手还是要的）。
+# DSH 的 Stable Diffusion 插件
+
+让 DSH 助手在你自己的电脑上出图、改图、把一张图变成一小段无声视频。
+
+[English](README.md) · **中文** · [更多插件](https://github.com/autolecture/dsh-plugins/blob/main/README.zh.md)
+
+</div>
+
+用的是 [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)。不需要 Python，不用注册，出图不花钱；下载完以后，出图本身不用联网（助手还是要的）。
 
 ![助手在 DSH 对话里做出一张图](docs/screenshot.zh.jpg)
 
@@ -16,11 +24,16 @@
 github:autolecture/dsh-stable-diffusion#v0.1.0
 ```
 
-或者用命令行（桌面版只能用上面的办法），装完重启 DSH：
+<details>
+<summary>用命令行装（桌面版只能用上面的办法）</summary>
+
+装完重启 DSH：
 
 ```sh
 dsh plugin --profile web add "github:autolecture/dsh-stable-diffusion#v0.1.0"
 ```
+
+</details>
 
 然后直接说，比如：「画一张雨夜的书店」「同一家店，换成下雪的早晨」「让它动两秒」。
 
@@ -65,4 +78,6 @@ dsh plugin --profile web add "github:autolecture/dsh-stable-diffusion#v0.1.0"
 | Apple 芯片的 Mac | **没测过** |
 | Intel Mac、Linux | 不支持 |
 
-[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。[我们的其他 DSH 插件](https://github.com/autolecture/dsh-plugins)。不是 DeepSeek、Black Forest Labs 或 Stability AI 的官方产品。
+[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。不是 DeepSeek、Black Forest Labs 或 Stability AI 的官方产品。
+
+形象、标志和横幅 © 2026 AutoLecture，保留所有权利，不在 MIT 许可之内，[可以怎么用看这里](https://github.com/autolecture/dsh-hand-drawn-theme/blob/main/art/LICENSE.md)。
