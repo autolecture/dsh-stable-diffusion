@@ -13,7 +13,7 @@ window.__ModuleLoader__.load({ id: '@autolecture/dsh-stable-diffusion', factory(
       folder: '放模型的文件夹', folderHint: '最多约 16 GB。不填就放在 DSH 自己的文件夹里。已经下载的文件不会跟着搬。' },
   }
 
-  // ↓ the same in both plugins of this repository (test/same.test.js)
+  // ↓ the same in autolecture/dsh-comfyui: change both
   /** One saved file. DSH hands over the bytes, so this also works on a page opened from another computer. */
   function Made({ file, sessionId, readBytes, openFile, t }) {
     const [url, setUrl] = useState('')

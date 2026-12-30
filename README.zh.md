@@ -4,18 +4,22 @@
 
 让 DSH 助手在你自己的电脑上出图、改图、把一张图变成一小段无声视频。用的是 [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)。不需要 Python，不用注册，出图不花钱；下载完以后，出图本身不用联网（助手还是要的）。
 
+![助手在 DSH 对话里做出一张图](docs/screenshot.zh.jpg)
+
+*图是真在 RTX 2070 SUPER 上画的，用了 10 秒；助手那句话来自测试脚本。*
+
 ## 安装
 
 在 DSH 里打开「插件 > 添加插件」，粘贴这个地址，点「安装」，再点「立即启用」：
 
 ```
-github:autolecture/dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
+github:autolecture/dsh-stable-diffusion#v0.1.0
 ```
 
 或者用命令行（桌面版只能用上面的办法），装完重启 DSH：
 
 ```sh
-dsh plugin --profile web add "github:autolecture/dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion"
+dsh plugin --profile web add "github:autolecture/dsh-stable-diffusion#v0.1.0"
 ```
 
 然后直接说，比如：「画一张雨夜的书店」「同一家店，换成下雪的早晨」「让它动两秒」。
@@ -61,4 +65,4 @@ dsh plugin --profile web add "github:autolecture/dsh-plugins#dsh-stable-diffusio
 | Apple 芯片的 Mac | **没测过** |
 | Intel Mac、Linux | 不支持 |
 
-MIT 许可。不是 DeepSeek、Black Forest Labs 或 Stability AI 的官方产品。
+[AutoLecture](https://autolecture.ai) 出品，[MIT 许可](LICENSE)；用到的东西列在 [THIRD_PARTY.md](THIRD_PARTY.md)。[我们的其他 DSH 插件](https://github.com/autolecture/dsh-plugins)。不是 DeepSeek、Black Forest Labs 或 Stability AI 的官方产品。

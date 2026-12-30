@@ -4,18 +4,22 @@ English | [中文](README.zh.md)
 
 Lets the DSH assistant make pictures, change pictures and turn a picture into a short silent video, all on your own computer. It uses [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp). No Python, no account, no cost per picture; after the download, making them needs no internet (the assistant itself still does).
 
+![The assistant made a picture in a DSH conversation](docs/screenshot.jpg)
+
+*A real picture, made in 11 seconds on an RTX 2070 SUPER. The assistant's sentence comes from a test script.*
+
 ## Install
 
 In DSH open **Plugins > Add plugin**, paste this address and press **Install**, then **Enable now**:
 
 ```
-github:autolecture/dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
+github:autolecture/dsh-stable-diffusion#v0.1.0
 ```
 
 Or on the command line (not for the desktop app), then restart DSH:
 
 ```sh
-dsh plugin --profile web add "github:autolecture/dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion"
+dsh plugin --profile web add "github:autolecture/dsh-stable-diffusion#v0.1.0"
 ```
 
 Then ask, for example: “Make a picture of a bookshop on a rainy evening”, “Now the same shop on a snowy morning”, “Make it move for two seconds”.
@@ -61,4 +65,4 @@ On an RTX 2070 SUPER (8 GB) with 32 GB of memory: a 1024×640 picture in 11 seco
 | Mac with Apple silicon | **not tested** |
 | Intel Mac, Linux | not supported |
 
-MIT licence. Not an official product of DeepSeek, Black Forest Labs or Stability AI.
+Made by [AutoLecture](https://autolecture.ai), [MIT licence](LICENSE); what it uses is listed in [THIRD_PARTY.md](THIRD_PARTY.md). [Our other DSH plugins](https://github.com/autolecture/dsh-plugins). Not an official product of DeepSeek, Black Forest Labs or Stability AI.
