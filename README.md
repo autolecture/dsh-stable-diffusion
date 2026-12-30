@@ -6,11 +6,19 @@ Lets the DSH assistant make pictures, change pictures and turn a picture into a 
 
 ## Install
 
-```sh
-dsh plugin --profile web add github:scao7/autolecture-dsh-plugins#path:/packages/stable-diffusion
+In DSH open **Plugins > Add plugin**, paste this address and press **Install**:
+
+```
+github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
 ```
 
-Restart DSH and ask, for example: “Make a picture of a bookshop on a rainy evening”, “Now the same shop on a snowy morning”, “Make it move for two seconds”.
+Or on the command line (not for the desktop app), then restart DSH:
+
+```sh
+dsh plugin --profile web add "github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion"
+```
+
+Then ask, for example: “Make a picture of a bookshop on a rainy evening”, “Now the same shop on a snowy morning”, “Make it move for two seconds”.
 
 The first time, the assistant tells you the size of the download and DSH asks you to allow it. An interrupted download goes on where it stopped, and every file is checked against a fixed SHA-256.
 
@@ -23,6 +31,20 @@ The first time, the assistant tells you the size of the download and DSH asks yo
 | Videos: FastWan2.2 TI2V 5B, with UMT5-XXL and TAEHV | 7.9 GB | Apache-2.0; TAEHV is MIT |
 
 The pinned addresses and checksums are in [downloads.json](downloads.json). The licences allow commercial use. The files go into the DSH folder; you can choose another folder in **Plugins > Stable Diffusion by AutoLecture**.
+
+## Preset from outside
+
+`$DSH_HOME/cordis.patch.yml` or the patch of another bundle can set the folder and other download addresses. On the left of `mirrors` is the start of an address in downloads.json, or a whole one; on the right what to use instead. The SHA-256 check stays.
+
+```yaml
+- id: autolecture-stable-diffusion
+  config:
+    folder: D:/models
+    mirrors:
+      https://huggingface.co/: https://hf-mirror.com/
+```
+
+Saving on the settings page keeps a copy of all these values in the profile; from then on that copy counts.
 
 ## What to expect
 

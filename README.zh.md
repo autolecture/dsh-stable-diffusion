@@ -6,11 +6,19 @@
 
 ## 安装
 
-```sh
-dsh plugin --profile web add github:scao7/autolecture-dsh-plugins#path:/packages/stable-diffusion
+在 DSH 里打开「插件 > 添加插件」，粘贴这个地址，点「安装」：
+
+```
+github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
 ```
 
-重启 DSH，然后直接说，比如：「画一张雨夜的书店」「同一家店，换成下雪的早晨」「让它动两秒」。
+或者用命令行（桌面版只能用上面的办法），装完重启 DSH：
+
+```sh
+dsh plugin --profile web add "github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion"
+```
+
+然后直接说，比如：「画一张雨夜的书店」「同一家店，换成下雪的早晨」「让它动两秒」。
 
 第一次用时，助手会先告诉你要下载多大，DSH 再弹卡片请你点允许。下载断了会接着下，每个文件都核对固定的 SHA-256。
 
@@ -23,6 +31,20 @@ dsh plugin --profile web add github:scao7/autolecture-dsh-plugins#path:/packages
 | 出视频：FastWan2.2 TI2V 5B，配 UMT5-XXL 和 TAEHV | 7.9 GB | Apache-2.0；TAEHV 是 MIT |
 
 固定的下载地址和校验值在 [downloads.json](downloads.json)。这些许可都允许商用。文件放在 DSH 自己的文件夹里；想换地方，在「插件 > Stable Diffusion（AutoLecture）」里改。
+
+## 从外面预设
+
+`$DSH_HOME/cordis.patch.yml`，或者别的组合包的 patch，都可以设文件夹和下载地址。`mirrors` 左边写 downloads.json 里地址的开头（写整个地址也行），右边写换成什么；SHA-256 照样核对。
+
+```yaml
+- id: autolecture-stable-diffusion
+  config:
+    folder: D:/models
+    mirrors:
+      https://huggingface.co/: https://hf-mirror.com/
+```
+
+在设置页点过保存以后，这些值会整份存进 profile，以后以那一份为准。
 
 ## 大概什么水平
 
