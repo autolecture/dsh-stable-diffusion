@@ -9,13 +9,13 @@ Lets the DSH assistant make pictures, change pictures and turn a picture into a 
 In DSH open **Plugins > Add plugin**, paste this address and press **Install**, then **Enable now**:
 
 ```
-github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
+github:autolecture/dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion
 ```
 
 Or on the command line (not for the desktop app), then restart DSH:
 
 ```sh
-dsh plugin --profile web add "github:scao7/autolecture-dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion"
+dsh plugin --profile web add "github:autolecture/dsh-plugins#dsh-stable-diffusion-v0.1.0&path:/packages/dsh-stable-diffusion"
 ```
 
 Then ask, for example: “Make a picture of a bookshop on a rainy evening”, “Now the same shop on a snowy morning”, “Make it move for two seconds”.

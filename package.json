@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "author": "AutoLecture",
-  "repository": { "type": "git", "url": "git+https://github.com/scao7/autolecture-dsh-plugins.git", "directory": "packages/dsh-stable-diffusion" },
+  "repository": { "type": "git", "url": "git+https://github.com/autolecture/dsh-plugins.git", "directory": "packages/dsh-stable-diffusion" },
   "keywords": ["dsh", "dsh-plugin", "stable-diffusion", "stable-diffusion.cpp", "flux", "wan"],
   "main": "./index.js",
   "exports": {
